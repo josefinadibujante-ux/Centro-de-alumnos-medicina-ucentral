@@ -841,7 +841,7 @@
    * IMPORTANTE: La hoja debe estar publicada como CSV.
    * Ver instrucciones completas al pie del archivo (PARTE 1).
    * ================================================================ */
-  const SHEET_ID = 'PEGA_AQUI_EL_ID_DE_TU_HOJA'; // <-- REEMPLAZA ESTE VALOR
+  const SHEET_ID = '2PACX-1vQYEK99GDzrSgKou-tcyA9EgSEHsz7-AmnxViaGqg6RXXbtwwgFjDMokodYaNTXVD7HGYjbmY45mt4n'; // <-- ID de la hoja publicada
 
   /* GID de la pestana (hoja) especifica dentro del documento.
    * Si solo tenes una hoja, deja '0'. Si necesitas otra pestana,
@@ -973,7 +973,7 @@
 
     status.innerHTML = '<span class="spinner"></span> Cargando noticias...';
 
-    var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=' + SHEET_GID;
+    var url = 'https://docs.google.com/spreadsheets/d/e/' + SHEET_ID + '/pub?gid=' + SHEET_GID + '&single=true&output=csv';
 
     fetch(url)
       .then(function(res) {
