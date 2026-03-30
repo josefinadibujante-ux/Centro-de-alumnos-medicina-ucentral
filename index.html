@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro de Estudiantes de Medicina</title>
+  <style>
+    /* ===== VARIABLES DE COLOR ===== */
+    :root {
+      --azul:       #0d2b55;
+      --azul-medio: #1a4a8a;
+      --azul-claro: #e8f0fb;
+      --verde:      #2a9d5c;
+      --verde-claro:#e6f7ee;
+      --blanco:     #ffffff;
+      --gris-claro: #f4f6f9;
+      --gris:       #6b7280;
+      --texto:      #1f2937;
+      --sombra:     0 2px 12px rgba(13,43,85,0.10);
+    }
+
+    /* ===== RESET Y BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      background: var(--gris-claro);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      background: var(--azul);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--blanco);
+    }
+    .nav-brand .icon {
+      width: 38px; height: 38px;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .nav-brand span { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+    .nav-brand small { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.8; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+    }
+    nav ul li a {
+      display: block;
+      padding: 0.45rem 0.9rem;
+      color: rgba(255,255,255,0.85);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: var(--azul-medio);
+      color: var(--blanco);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: transparent;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--blanco);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    @media (max-width: 700px) {
+      .hamburger { display: flex; }
+      nav {
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: var(--azul);
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s;
+      }
+      nav.open {
+        max-height: 300px;
+        padding: 0.5rem 1rem 1rem;
+      }
+      nav ul { flex-direction: column; gap: 0.1rem; }
+      nav ul li a { padding: 0.65rem 1rem; }
+    }
+
+    /* ===== SECCIONES GENERALES ===== */
+    section { padding: 4rem 1.25rem; }
+    section:nth-child(even) { background: var(--blanco); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--azul);
+      margin-bottom: 0.4rem;
+    }
+    .section-subtitle {
+      color: var(--gris);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px; height: 4px;
+      background: var(--verde);
+      border-radius: 2px;
+      margin-top: 0.5rem;
+    }
+
+    /* ===== HERO (INICIO) ===== */
+    #inicio { background: linear-gradient(135deg, var(--azul) 0%, var(--azul-medio) 100%); }
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--blanco);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero-text h1 span { color: #6ee7b7; }
+    .hero-text p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+      max-width: 480px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+    .btn-verde  { background: var(--verde); color: var(--blanco); }
+    .btn-blanco { background: var(--blanco); color: var(--azul); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .stat-card .num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #6ee7b7;
+      display: block;
+    }
+    .stat-card .lbl {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ===== NOTICIAS ===== */
+    #noticias { background: var(--gris-claro); }
+    .news-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    #news-status {
+      font-size: 0.83rem;
+      color: var(--gris);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid #cbd5e1;
+      border-top-color: var(--azul-medio);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--blanco);
+      border-radius: 14px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(13,43,85,0.15);
+    }
+    .news-card-header {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-medio) 100%);
+      padding: 1rem 1.25rem 0.75rem;
+    }
+    .news-card-header .tag {
+      display: inline-block;
+      background: var(--verde);
+      color: var(--blanco);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .news-card-header h3 {
+      color: var(--blanco);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .news-card-body {
+      padding: 1rem 1.25rem;
+      flex: 1;
+    }
+    .news-card-body p {
+      font-size: 0.9rem;
+      color: var(--texto);
+      line-height: 1.6;
+    }
+    .news-card-footer {
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid #f0f4f8;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--gris);
+    }
+    .news-card-footer svg { flex-shrink: 0; }
+
+    /* ===== CALENDARIO ===== */
+    #calendario { background: var(--blanco); }
+    .calendar-wrapper {
+      background: var(--azul-claro);
+      border: 2px dashed var(--azul-medio);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .calendar-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      text-align: center;
+      gap: 1rem;
+    }
+    .calendar-placeholder .cal-icon {
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+    .calendar-placeholder h3 {
+      font-size: 1.3rem;
+      color: var(--azul);
+      font-weight: 700;
+    }
+    .calendar-placeholder p {
+      color: var(--gris);
+      font-size: 0.9rem;
+      max-width: 480px;
+    }
+    .calendar-placeholder code {
+      background: var(--blanco);
+      border: 1px solid #c7d8f0;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.82rem;
+      color: var(--azul-medio);
+      word-break: break-all;
+    }
+    /* Cuando el iframe real este activo */
+    .calendar-wrapper iframe {
+      display: block;
+      width: 100%;
+      min-height: 550px;
+      border: none;
+    }
+
+    /* ===== QUIENES SOMOS ===== */
+    #quienes { background: var(--gris-claro); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--texto);
+      margin-bottom: 1rem;
+      font-size: 0.97rem;
+    }
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .value-item {
+      background: var(--blanco);
+      border-left: 4px solid var(--verde);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--sombra);
+    }
+    .value-item h4 { color: var(--azul); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .value-item p  { font-size: 0.85rem; color: var(--gris); margin: 0; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .team-card {
+      background: var(--blanco);
+      border-radius: 12px;
+      box-shadow: var(--sombra);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .team-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--azul) 0%, var(--verde) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 0.75rem;
+      color: var(--blanco);
+      font-weight: 700;
+    }
+    .team-card h4 { font-size: 0.9rem; color: var(--azul); font-weight: 700; }
+    .team-card p  { font-size: 0.78rem; color: var(--gris); margin-top: 0.2rem; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== CONTACTO ===== */
+    #contacto { background: var(--blanco); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-size: 1.1rem;
+      color: var(--azul);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .contact-item .icon-box {
+      width: 38px; height: 38px;
+      background: var(--azul-claro);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .contact-item div p:first-child { font-weight: 600; font-size: 0.9rem; color: var(--azul); }
+    .contact-item div p:last-child  { font-size: 0.85rem; color: var(--gris); }
+
+    .social-title {
+      font-size: 1.1rem;
+      color: var(--azul);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .social-link:hover {
+      border-color: var(--azul-medio);
+      background: var(--azul-claro);
+      transform: translateX(4px);
+    }
+    .social-link .s-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .s-ig   { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .s-fb   { background: #1877f2; }
+    .s-wa   { background: #25d366; }
+    .s-mail { background: var(--azul); }
+    .s-tw   { background: #000000; }
+    .social-link .s-icon span { color: white; }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--azul);
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    footer strong { color: var(--blanco); }
+    footer a { color: #6ee7b7; }
+    footer p { font-size: 0.85rem; }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollTop {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--verde);
+      color: white;
+      font-size: 1.2rem;
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(42,157,92,0.4);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    #scrollTop.visible { opacity: 1; pointer-events: auto; }
+    #scrollTop:hover { transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="icon">&#9877;</div>
+      <span>Centro de Estudiantes<small>Facultad de Medicina</small></span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#inicio"     class="nav-link active">Inicio</a></li>
+        <li><a href="#noticias"   class="nav-link">Noticias</a></li>
+        <li><a href="#calendario" class="nav-link">Calendario</a></li>
+        <li><a href="#quienes"    class="nav-link">Quienes Somos</a></li>
+        <li><a href="#contacto"   class="nav-link">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== INICIO / HERO ===== -->
+<section id="inicio">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Bienvenidos al <span>Centro de Estudiantes</span> de Medicina</h1>
+      <p>
+        Tu voz dentro de la facultad. Trabajamos cada dia para representar tus intereses,
+        organizar actividades academicas y crear una comunidad medica unida.
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#noticias" class="btn btn-verde">Ver Noticias</a>
+        <a href="#contacto" class="btn btn-blanco">Contactanos</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="num">+500</span>
+        <p class="lbl">Estudiantes representados</p>
+      </div>
+      <div class="stat-card">
+        <span class="num">12</span>
+        <p class="lbl">Comisiones activas</p>
+      </div>
+      <div class="stat-card">
+        <span class="num">+30</span>
+        <p class="lbl">Eventos al ano</p>
+      </div>
+      <div class="stat-card">
+        <span class="num">6</span>
+        <p class="lbl">Anos de gestion</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOTICIAS ===== -->
+<section id="noticias">
+  <div class="section-inner">
+    <div class="news-controls">
+      <div>
+        <h2 class="section-title">Noticias</h2>
+        <p class="section-subtitle" style="margin-bottom:0">Ultimas novedades del Centro de Estudiantes</p>
+      </div>
+      <div id="news-status"></div>
+    </div>
+    <div class="news-grid" id="news-grid">
+      <!-- Las tarjetas se insertan aqui por JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALENDARIO ===== -->
+<section id="calendario">
+  <div class="section-inner">
+    <h2 class="section-title">Calendario de Eventos</h2>
+    <p class="section-subtitle">Consulta los proximos eventos, examenes y actividades del centro</p>
+
+    <div class="calendar-wrapper">
+      <!--
+        ================================================================
+        COMO REEMPLAZAR ESTE PLACEHOLDER POR TU GOOGLE CALENDAR REAL:
+        1. Anda a Google Calendar > Configuracion del calendario
+        2. Busca "Integrar calendario" > copia el "Codigo de insercion"
+        3. Reemplaza TODO el bloque .calendar-placeholder de abajo
+           por el <iframe> que te da Google. Ejemplo:
+           <iframe src="https://calendar.google.com/calendar/embed?src=TU_ID..." ...></iframe>
+        Ver instrucciones completas al final del archivo (PARTE 5).
+        ================================================================
+      -->
+      <div class="calendar-placeholder">
+        <div class="cal-icon">&#128197;</div>
+        <h3>Aqui ira el Calendario del Centro</h3>
+        <p>
+          Para activar el calendario real, segui las instrucciones del bloque de comentarios
+          al final de este archivo. Reemplaza este bloque por el
+          <code>&lt;iframe&gt;</code> que proporciona Google Calendar.
+        </p>
+        <p style="font-size:0.82rem;color:#94a3b8;">
+          Placeholder — Google Calendar iframe
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIENES SOMOS ===== -->
+<section id="quienes">
+  <div class="section-inner">
+    <h2 class="section-title">Quienes Somos</h2>
+    <p class="section-subtitle">Conoce la historia y los valores del Centro de Estudiantes</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          El <strong>Centro de Estudiantes de Medicina</strong> es el organo de representacion
+          estudiantil de la Facultad de Medicina. Nacimos con el objetivo de ser
+          la voz de cada estudiante ante las autoridades, promoviendo una educacion
+          medica de calidad, inclusiva y comprometida con la sociedad.
+        </p>
+        <p>
+          Organizamos talleres, jornadas cientificas, actividades de bienestar y espacios
+          de debate donde la comunidad estudiantil puede crecer academica y personalmente.
+          Creemos que la formacion medica va mas alla del aula.
+        </p>
+        <p>
+          Nuestras comisiones de Academica, Bienestar, Cultura, Deportes y Extension
+          trabajan durante todo el anio para generar propuestas concretas que mejoren
+          la vida universitaria de todos los estudiantes.
+        </p>
+        <a href="#contacto" class="btn btn-verde" style="margin-top:0.5rem;display:inline-block;">
+          Sumarte al Centro
+        </a>
+      </div>
+
+      <div class="about-values">
+        <div class="value-item">
+          <h4>Excelencia Academica</h4>
+          <p>Fomentamos el estudio, la investigacion y el acceso igualitario al conocimiento medico.</p>
+        </div>
+        <div class="value-item">
+          <h4>Solidaridad</h4>
+          <p>Trabajamos en comunidad, apoyando a companeros en momentos dificiles.</p>
+        </div>
+        <div class="value-item">
+          <h4>Representacion</h4>
+          <p>Toda decision que nos afecte debe contar con la participacion estudiantil.</p>
+        </div>
+        <div class="value-item">
+          <h4>Bienestar Integral</h4>
+          <p>La salud mental y el equilibrio personal son parte de la formacion medica.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comision directiva (ejemplo) -->
+    <h3 style="font-size:1.2rem;color:var(--azul);margin:3rem 0 0.5rem;font-weight:700;">Comision Directiva 2025</h3>
+    <p style="color:var(--gris);font-size:0.9rem;margin-bottom:1.5rem;">Reemplaza los nombres con los de tu comision actual</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">AM</div>
+        <h4>Ana Martinez</h4>
+        <p>Presidenta</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">LG</div>
+        <h4>Luis Gonzalez</h4>
+        <p>Vicepresidente</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">SR</div>
+        <h4>Sofia Rodriguez</h4>
+        <p>Secretaria General</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">JP</div>
+        <h4>Juan Perez</h4>
+        <p>Tesorero</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">VL</div>
+        <h4>Valeria Lopez</h4>
+        <p>Academica</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">CF</div>
+        <h4>Carlos Flores</h4>
+        <p>Bienestar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="section-inner">
+    <h2 class="section-title">Contacto</h2>
+    <p class="section-subtitle">Encontranos en nuestras redes o escribinos directamente</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Informacion de contacto</h3>
+        <div class="contact-item">
+          <div class="icon-box">&#128205;</div>
+          <div>
+            <p>Ubicacion</p>
+            <p>Facultad de Medicina, Pabellon A, Planta Baja — Aula del CEM</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon-box">&#128336;</div>
+          <div>
+            <p>Horario de atencion</p>
+            <p>Lunes a Viernes &middot; 10:00 a 18:00 hs</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon-box">&#128231;</div>
+          <div>
+            <p>Correo electronico</p>
+            <p>centroestudiantes@medicina.edu.ar</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon-box">&#128241;</div>
+          <div>
+            <p>WhatsApp</p>
+            <p>+54 9 11 0000-0000</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="social-title">Seguinos en redes sociales</p>
+        <div class="social-links">
+          <!--
+            INSTRUCCION: Reemplaza los href="#" con los links reales de tus redes.
+            Ejemplo Instagram: href="https://instagram.com/tu_usuario"
+          -->
+          <a href="#" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon s-ig"><span>&#128247;</span></div>
+            <div>
+              <div>Instagram</div>
+              <div style="font-size:0.78rem;color:var(--gris);font-weight:400;">@cem.medicina</div>
+            </div>
+          </a>
+          <a href="#" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon s-fb"><span>f</span></div>
+            <div>
+              <div>Facebook</div>
+              <div style="font-size:0.78rem;color:var(--gris);font-weight:400;">Centro de Estudiantes Medicina</div>
+            </div>
+          </a>
+          <a href="#" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon s-wa"><span>&#128172;</span></div>
+            <div>
+              <div>WhatsApp</div>
+              <div style="font-size:0.78rem;color:var(--gris);font-weight:400;">Grupo general de estudiantes</div>
+            </div>
+          </a>
+          <a href="mailto:centroestudiantes@medicina.edu.ar" class="social-link">
+            <div class="s-icon s-mail"><span>&#9993;</span></div>
+            <div>
+              <div>Email</div>
+              <div style="font-size:0.78rem;color:var(--gris);font-weight:400;">centroestudiantes@medicina.edu.ar</div>
+            </div>
+          </a>
+          <a href="#" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon s-tw"><span>X</span></div>
+            <div>
+              <div>X / Twitter</div>
+              <div style="font-size:0.78rem;color:var(--gris);font-weight:400;">@cem_medicina</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <p><strong>Centro de Estudiantes de Medicina</strong> &middot; Facultad de Medicina</p>
+    <p>Hecho con dedicacion por y para los estudiantes &middot; 2025</p>
+    <p style="font-size:0.78rem;opacity:0.6;">
+      Sitio web de codigo abierto &mdash; podes ver y modificar el codigo fuente libremente.
+    </p>
+  </div>
+</footer>
+
+<!-- Boton scroll to top -->
+<button id="scrollTop" aria-label="Volver arriba">&#9650;</button>
+
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ================================================================
+   * CONFIGURACION PRINCIPAL
+   * ================================================================
+   *
+   * PASO 1 - PEGA AQUI EL ID DE TU HOJA DE GOOGLE SHEETS
+   *
+   * El ID es la parte larga que aparece en la URL de tu hoja.
+   * Ejemplo de URL:
+   *   https://docs.google.com/spreadsheets/d/  1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms  /edit
+   *                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   *                                             Ese texto largo es el ID. Copialo y pegalo abajo.
+   *
+   * IMPORTANTE: La hoja debe estar publicada como CSV.
+   * Ver instrucciones completas al pie del archivo (PARTE 1).
+   * ================================================================ */
+  const SHEET_ID = 'PEGA_AQUI_EL_ID_DE_TU_HOJA'; // <-- REEMPLAZA ESTE VALOR
+
+  /* GID de la pestana (hoja) especifica dentro del documento.
+   * Si solo tenes una hoja, deja '0'. Si necesitas otra pestana,
+   * mira el numero al final de la URL cuando seleccionas esa hoja: ...#gid=123456 */
+  const SHEET_GID = '0';
+
+  /* ================================================================
+   * NOTICIAS DE EJEMPLO (FALLBACK)
+   * Se muestran si la hoja de Google Sheets no carga correctamente.
+   * ================================================================ */
+  const NOTICIAS_FALLBACK = [
+    {
+      titulo:    'Jornada de Simulacion Clinica',
+      contenido: 'El proximo viernes se realizara una jornada de simulacion con maniquies de alta fidelidad en el laboratorio de habilidades. Cupos limitados, inscripcion por Instagram.',
+      fecha:     '28/03/2025'
+    },
+    {
+      titulo:    'Resultados Elecciones 2025',
+      contenido: 'Felicitamos a la nueva comision directiva electa. El escrutinio se realizo con total transparencia y la participacion estudiantil supero el 60%.',
+      fecha:     '15/03/2025'
+    },
+    {
+      titulo:    'Apertura de la Biblioteca Virtual',
+      contenido: 'Gestionamos el acceso gratuito a mas de 2.000 libros de medicina en formato digital. Ingresa con tu cuenta institucional desde cualquier dispositivo.',
+      fecha:     '10/03/2025'
+    },
+    {
+      titulo:    'Taller de Bienestar Estudiantil',
+      contenido: 'Trabajamos junto al departamento de salud mental para ofrecer talleres gratuitos de manejo del estres durante el periodo de examenes. Inscribite en nuestra bio.',
+      fecha:     '05/03/2025'
+    }
+  ];
+
+
+  /* ================================================================
+   * LOGICA DE CARGA DE NOTICIAS
+   * ================================================================ */
+
+  function renderNoticias(noticias, source) {
+    const grid   = document.getElementById('news-grid');
+    const status = document.getElementById('news-status');
+    grid.innerHTML = '';
+
+    if (source === 'sheets') {
+      status.innerHTML = '<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#22c55e"/></svg> Cargado desde Google Sheets';
+    } else {
+      status.innerHTML = '<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#f59e0b"/></svg> Mostrando noticias de ejemplo';
+    }
+
+    if (!noticias.length) {
+      grid.innerHTML = '<p style="color:var(--gris);grid-column:1/-1;">No hay noticias disponibles por el momento.</p>';
+      return;
+    }
+
+    noticias.forEach(function(n) {
+      var card = document.createElement('article');
+      card.className = 'news-card';
+      card.innerHTML =
+        '<div class="news-card-header">' +
+          '<span class="tag">Novedad</span>' +
+          '<h3>' + escapeHtml(n.titulo) + '</h3>' +
+        '</div>' +
+        '<div class="news-card-body">' +
+          '<p>' + escapeHtml(n.contenido) + '</p>' +
+        '</div>' +
+        '<div class="news-card-footer">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">' +
+            '<rect x="3" y="4" width="18" height="18" rx="2"/>' +
+            '<line x1="16" y1="2" x2="16" y2="6"/>' +
+            '<line x1="8" y1="2" x2="8" y2="6"/>' +
+            '<line x1="3" y1="10" x2="21" y2="10"/>' +
+          '</svg>' +
+          escapeHtml(n.fecha || '') +
+        '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function parseCSV(text) {
+    var lines = text.trim().split('\n');
+    if (lines.length < 2) return [];
+    var headers = lines[0].split(',').map(function(h) {
+      return h.trim().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    });
+    var idxTitulo    = headers.indexOf('titulo');
+    var idxContenido = headers.indexOf('contenido');
+    var idxFecha     = headers.indexOf('fecha');
+
+    if (idxTitulo === -1 || idxContenido === -1) return null;
+
+    return lines.slice(1).filter(function(l) { return l.trim(); }).map(function(line) {
+      var cols = parseLine(line);
+      return {
+        titulo:    (cols[idxTitulo]    || '').trim(),
+        contenido: (cols[idxContenido] || '').trim(),
+        fecha:     idxFecha >= 0 ? (cols[idxFecha] || '').trim() : ''
+      };
+    }).filter(function(n) { return n.titulo; });
+  }
+
+  function parseLine(line) {
+    var result = [], cur = '', inQ = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (c === '"') { inQ = !inQ; }
+      else if (c === ',' && !inQ) { result.push(cur); cur = ''; }
+      else { cur += c; }
+    }
+    result.push(cur);
+    return result;
+  }
+
+  function cargarNoticias() {
+    var status = document.getElementById('news-status');
+
+    if (!SHEET_ID || SHEET_ID === 'PEGA_AQUI_EL_ID_DE_TU_HOJA') {
+      renderNoticias(NOTICIAS_FALLBACK, 'fallback');
+      return;
+    }
+
+    status.innerHTML = '<span class="spinner"></span> Cargando noticias...';
+
+    var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=' + SHEET_GID;
+
+    fetch(url)
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(text) {
+        var noticias = parseCSV(text);
+        if (!noticias || noticias.length === 0) {
+          console.warn('CEM: La hoja no tiene datos o las columnas son incorrectas. Usando fallback.');
+          renderNoticias(NOTICIAS_FALLBACK, 'fallback');
+        } else {
+          renderNoticias(noticias, 'sheets');
+        }
+      })
+      .catch(function(err) {
+        console.warn('CEM: No se pudo cargar Google Sheets:', err.message, '- Usando noticias de ejemplo.');
+        renderNoticias(NOTICIAS_FALLBACK, 'fallback');
+      });
+  }
+
+  /* ================================================================
+   * NAVEGACION: menu activo al hacer scroll
+   * ================================================================ */
+  function actualizarNavActivo() {
+    var secciones = document.querySelectorAll('section[id]');
+    var links     = document.querySelectorAll('.nav-link');
+    var current   = '';
+    secciones.forEach(function(sec) {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    links.forEach(function(l) {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }
+
+  /* ================================================================
+   * HAMBURGER MENU
+   * ================================================================ */
+  var ham = document.getElementById('hamburger');
+  var nav = document.getElementById('nav');
+  ham.addEventListener('click', function() {
+    ham.classList.toggle('open');
+    nav.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-link').forEach(function(l) {
+    l.addEventListener('click', function() {
+      ham.classList.remove('open');
+      nav.classList.remove('open');
+    });
+  });
+
+  /* ================================================================
+   * SCROLL TO TOP
+   * ================================================================ */
+  var btn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', function() {
+    btn.classList.toggle('visible', window.scrollY > 400);
+    actualizarNavActivo();
+  }, { passive: true });
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ================================================================
+   * INICIO
+   * ================================================================ */
+  cargarNoticias();
+</script>
+
+
+<!--
+================================================================================
+     INSTRUCCIONES PASO A PASO - SIN EXPERIENCIA TECNICA NECESARIA
+================================================================================
+
+Lee cada seccion con calma. No hace falta saber programar para hacer todo esto.
+
+--------------------------------------------------------------------------------
+ PARTE 1 - Crear la hoja de Google Sheets y publicarla como CSV
+--------------------------------------------------------------------------------
+
+ 1. Abri tu navegador y anda a https://sheets.google.com
+    (necesitas una cuenta de Google, como Gmail).
+
+ 2. Haci clic en el boton verde "+" para crear una hoja nueva.
+
+ 3. En la primera fila (fila 1) escribi exactamente estos encabezados,
+    uno por celda, en este orden:
+       A1 -> Titulo
+       B1 -> Contenido
+       C1 -> Fecha
+
+    IMPORTANTE: Los nombres deben ser exactamente asi, sin tildes en "Titulo".
+    El codigo los busca sin acento para evitar errores de escritura.
+
+ 4. Desde la fila 2 en adelante, agrega tus noticias. Ejemplo:
+       A2 -> Jornada de Anatomia
+       B2 -> Este miercoles se realizara una jornada practica en el laboratorio.
+       C2 -> 01/04/2025
+
+ 5. Para publicar la hoja:
+    a) Haci clic en el menu "Archivo" (arriba a la izquierda).
+    b) Selecciona "Compartir" -> "Publicar en la web".
+    c) En el primer menu desplegable elegi la pestana/hoja que creaste.
+    d) En el segundo menu elegi "Valores separados por comas (.csv)".
+    e) Haci clic en "Publicar" y confirma.
+    f) Listo! La hoja ahora es accesible publicamente como CSV.
+
+
+--------------------------------------------------------------------------------
+ PARTE 2 - Copiar el ID de la hoja y pegarlo en el HTML
+--------------------------------------------------------------------------------
+
+ 1. Con tu hoja abierta, mira la barra de direcciones del navegador.
+    Vas a ver una URL asi:
+    https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms/edit
+                                           ^--- El ID es este texto largo ---^
+
+ 2. Copia todo ese texto largo (el ejemplo: 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms).
+
+ 3. Abri el archivo index.html con un editor de texto simple.
+    En Windows podes usar el Bloc de Notas (clic derecho > Abrir con > Bloc de notas)
+    o Visual Studio Code (gratis, recomendado en https://code.visualstudio.com).
+
+ 4. Usa Ctrl+F para buscar este texto:
+       PEGA_AQUI_EL_ID_DE_TU_HOJA
+
+ 5. Reemplaza ese texto (incluyendo las comillas que lo rodean) por tu ID.
+    Antes:   const SHEET_ID = 'PEGA_AQUI_EL_ID_DE_TU_HOJA';
+    Despues: const SHEET_ID = '1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms';
+
+ 6. Guarda el archivo (Ctrl+S).
+    Las noticias de tu hoja ya apareceran en la pagina!
+
+
+--------------------------------------------------------------------------------
+ PARTE 3 - Agregar o editar noticias sin tocar el HTML
+--------------------------------------------------------------------------------
+
+ Una vez configurado el ID de la hoja (Parte 2), agregar noticias
+ es muy simple y NO requiere tocar el HTML nunca mas:
+
+ 1. Abri tu hoja de Google Sheets.
+ 2. Agrega una nueva fila con el titulo, contenido y fecha de la noticia.
+ 3. Guarda (lo hace automaticamente).
+ 4. Recarga la pagina web en el navegador.
+    Las noticias nuevas apareceran en menos de un minuto.
+
+ Para editar: modifica la celda correspondiente en Google Sheets.
+ Para eliminar: borra la fila completa en Google Sheets.
+
+ No hace falta saber HTML. No hace falta editar el archivo nunca mas.
+
+
+--------------------------------------------------------------------------------
+ PARTE 4 - Subir este archivo a GitHub Pages (hosting gratuito)
+--------------------------------------------------------------------------------
+
+ GitHub Pages te permite publicar tu sitio web gratis con una URL del tipo:
+ https://tu-usuario.github.io/nombre-del-repositorio
+
+ Pasos:
+ 1. Crea una cuenta gratis en https://github.com (si no tenes una).
+
+ 2. Con sesion iniciada, haci clic en "+" arriba a la derecha
+    y elegi "New repository" (Nuevo repositorio).
+
+ 3. Pone un nombre, por ejemplo: cem-medicina
+    Elegi "Public" (publico). Haci clic en "Create repository".
+
+ 4. Dentro del repositorio nuevo, haci clic en "Add file" > "Upload files".
+
+ 5. Arrastra tu archivo index.html a esa pantalla o haci clic en
+    "choose your files" para buscarlo en tu computadora.
+
+ 6. Haci clic en "Commit changes" (boton verde abajo).
+
+ 7. Ahora activa GitHub Pages:
+    a) Haci clic en "Settings" (en el menu del repositorio).
+    b) En el menu izquierdo busca "Pages".
+    c) En "Branch" elegi "main" y carpeta "/ (root)".
+    d) Haci clic en "Save".
+
+ 8. Espera 1-2 minutos. Tu sitio estara disponible en:
+    https://TU-USUARIO.github.io/cem-medicina/
+
+ GitHub Pages es gratuito para sitios estaticos (HTML/CSS/JS sin servidor).
+
+ Consejo: Cada vez que actualices el index.html (por ejemplo para cambiar
+ nombres de la comision), repeti los pasos 4-6 y la web se actualizara.
+
+
+--------------------------------------------------------------------------------
+ PARTE 5 - Reemplazar el placeholder por tu Google Calendar real
+--------------------------------------------------------------------------------
+
+ 1. Abri Google Calendar en tu computadora (calendar.google.com).
+
+ 2. En el panel izquierdo, pasa el mouse sobre el calendario del CEM
+    y haci clic en los tres puntos que aparecen.
+
+ 3. Elegi "Configuracion y uso compartido".
+
+ 4. Baja hasta la seccion "Integrar calendario".
+
+ 5. Copia el texto completo que aparece en "Codigo de insercion".
+    Empieza asi: <iframe src="https://calendar.google.com/calendar/embed?...
+
+ 6. Abri index.html con el editor de texto y busca (Ctrl+F):
+       <div class="calendar-placeholder">
+
+ 7. Reemplaza TODO el bloque desde <div class="calendar-placeholder">
+    hasta su </div> de cierre, pegando en su lugar el <iframe> que copiaste.
+
+    El resultado debe verse asi dentro del <div class="calendar-wrapper">:
+    <div class="calendar-wrapper">
+      <iframe src="https://calendar.google.com/..." ...></iframe>
+    </div>
+
+ 8. Para que el iframe ocupe todo el ancho, agrega style="width:100%;min-height:550px;border:none;"
+    dentro del tag <iframe>.
+
+ 9. Guarda y vuelve a subir el archivo a GitHub Pages.
+
+    ATENCION: Asegurate de que el calendario este configurado como "Publico"
+    en sus opciones de compartir, si no, los demas no podran verlo.
+
+
+--------------------------------------------------------------------------------
+ PARTE 6 - (Opcional) Conseguir un dominio gratuito y conectarlo
+--------------------------------------------------------------------------------
+
+ Si queres una URL mas linda como www.cemedicina.com.ar en lugar de
+ tu-usuario.github.io/cem-medicina, tenes dos opciones:
+
+ OPCION A - Dominio gratuito:
+ 1. Anda a https://www.freenom.com (extensiones .tk, .ml, .ga, .cf gratuitas)
+ 2. Busca el nombre que queres y elegi una extension gratuita.
+ 3. Registralo gratis por 12 meses (renovable).
+ 4. En Freenom, anda a "Manage Domain" > "Manage Freenom DNS".
+ 5. Agrega un registro CNAME:
+       Name:   www
+       Target: TU-USUARIO.github.io
+ 6. En GitHub Pages (Settings > Pages), en "Custom domain" escribi:
+       www.cemedicina.tk  (o el dominio que elegiste)
+ 7. Activa "Enforce HTTPS" (para que sea seguro con candado).
+
+ OPCION B - Dominio .com.ar economico (recomendado):
+ Los dominios .com.ar cuestan aprox. $1.500-$2.000 por anio en Argentina
+ y se registran en https://www.nic.ar (requiere CUIT/CUIL).
+ Luego configuras los DNS de la misma forma que en la Opcion A.
+
+ Consejo: Para un centro estudiantil universitario, muchas veces alcanza
+ con la URL de GitHub Pages. Podes empezar sin dominio propio y conseguirlo
+ despues cuando el proyecto este mas consolidado.
+
+--------------------------------------------------------------------------------
+ PREGUNTAS?
+--------------------------------------------------------------------------------
+ Si algo no te queda claro, podes buscar tutoriales en YouTube usando terminos
+ como "GitHub Pages paso a paso espanol" o "Google Sheets publicar CSV".
+ La comunidad en espanol es muy activa y encontraras ayuda facilmente.
+ Mucho exito con el Centro de Estudiantes!
+================================================================================
+-->
+
+</body>
+</html>
